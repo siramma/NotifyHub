@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NotifyHub - Student Portal</title>
+    <link rel="stylesheet" href="student.css">
+</head>
+<body>
+
+    <!-- STUDENT LOGIN -->
+    <section id="loginPage" class="login-page">
+        <div class="login-card">
+            <div class="logo">N</div>
+            <h1>NotifyHub</h1>
+            <p class="subtitle">Student Announcement Portal</p>
+
+            <form id="loginForm">
+                <label for="studentEmail">Student Email</label>
+                <input
+                    type="email"
+                    id="studentEmail"
+                    placeholder="Enter your college email"
+                    required
+                >
+
+                <label for="studentPassword">Password</label>
+                <input
+                    type="password"
+                    id="studentPassword"
+                    placeholder="Enter your password"
+                    required
+                >
+
+                <p id="loginError" class="error"></p>
+
+                <button type="submit" class="primary-btn">
+                    Login to Dashboard
+                </button>
+            </form>
+
+            <p class="demo-text">
+                Demo: student@college.com / student123
+            </p>
+        </div>
+    </section>
+
+
+    <!-- STUDENT DASHBOARD -->
+    <section id="dashboardPage" class="dashboard-page hidden">
+
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="small-logo">N</div>
+                <h2>NotifyHub</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="nav-link active" data-view="all">
+                    <span>▦</span> All Announcements
+                </a>
+
+                <a href="#" class="nav-link" data-view="bookmarks">
+                    <span>☆</span> Bookmarks
+                </a>
+
+                <a href="#" class="nav-link" data-view="unread">
+                    <span>●</span> Unread
+                </a>
+
+                <a href="#" class="nav-link" data-view="read">
+                    <span>✓</span> Read Announcements
+                </a>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">
+                ↪ Logout
+            </button>
+        </aside>
+
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Student Dashboard</h1>
+                    <p>Stay updated with your college announcements.</p>
+                </div>
+
+                <div class="student-profile">
+                    <div class="avatar">S</div>
+                    <div>
+                        <strong>Student</strong>
+                        <small>Computer Science</small>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- STATISTICS -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">▣</div>
+                    <p>Total Announcements</p>
+                    <h2 id="totalCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon red">!</div>
+                    <p>Critical Announcements</p>
+                    <h2 id="criticalCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">●</div>
+                    <p>Unread Announcements</p>
+                    <h2 id="unreadCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">☆</div>
+                    <p>Bookmarked</p>
+                    <h2 id="bookmarkCount">0</h2>
+                </div>
+
+            </section>
+
+
+            <!-- ANNOUNCEMENTS -->
+            <section class="announcement-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2 id="listTitle">Latest Announcements</h2>
+                        <p>Important updates from your college.</p>
+                    </div>
+                </div>
+
+                <!-- SEARCH AND FILTER -->
+                <div class="filter-bar">
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search announcements..."
+                    >
+
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Examination">Examination</option>
+                        <option value="Events">Events</option>
+                        <option value="Academics">Academics</option>
+                        <option value="Placement">Placement</option>
+                        <option value="General">General</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="Critical">Critical</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Normal">Normal</option>
+                    </select>
+
+                </div>
+
+                <!-- ANNOUNCEMENT LIST -->
+                <div id="announcementList" class="announcement-list">
+                </div>
+
+                <p id="emptyMessage" class="empty-message hidden">
+                    No announcements found.
+                </p>
+
+            </section>
+
+            <footer>
+                © 2026 NotifyHub. Student Portal.
+            </footer>
+
+        </main>
+    </section>
+
+    <!-- ANNOUNCEMENT DETAILS MODAL -->
+    <div id="detailsModal" class="modal hidden">
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn">×</button>
+            <div id="modalDetails"></div>
+        </div>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>
